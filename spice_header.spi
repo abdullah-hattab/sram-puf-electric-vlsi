@@ -1,0 +1,7 @@
+.include "C:\Users\watanimall\OneDrive\Desktop\IC TOOL\Tools\C5_models.txt"
+.model N    NMOS (LEVEL=1 VTO=0.7 KP=120u LAMBDA=0.02)
+.model P    PMOS (LEVEL=1 VTO=-0.7 KP=40u LAMBDA=0.02)
+.model n    NMOS (LEVEL=1 VTO=0.7 KP=120u LAMBDA=0.02)
+.model p    PMOS (LEVEL=1 VTO=-0.7 KP=40u LAMBDA=0.02)
+.model nmos NMOS (LEVEL=1 VTO=0.7 KP=120u LAMBDA=0.02)
+.model pmos PMOS (LEVEL=1 VTO=-0.7 KP=40u LAMBDA=0.02)

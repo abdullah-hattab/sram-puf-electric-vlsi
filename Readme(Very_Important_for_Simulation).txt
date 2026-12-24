@@ -1,0 +1,1 @@
+To run the simulation correctly and avoid missing-model errors, a header SPICE file named spice_file.spi must be included. This file contains the required model/include definitions used by the circuit simulations. We placed spice_file.spi inside the IC_Submit folder so that all submitted simulation files can reference the same header file consistently.

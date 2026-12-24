@@ -1,0 +1,200 @@
+*** SPICE deck for cell array_plus_DE{lay} from library IC_Project_all
+*** Created on Wed Jul 01, 2026 21:58:22
+*** Last revised on Wed Jul 01, 2026 23:35:17
+*** Written on Wed Jul 01, 2026 23:35:42 by Electric VLSI Design System, version 9.07
+*** Layout tech: mocmos, foundry MOSIS
+*** UC SPICE *** , MIN_RESIST 4.0, MIN_CAPAC 0.1FF
+
+*** SUBCIRCUIT IC_Project_all__SRAM_CELL FROM CELL SRAM_CELL{lay}
+.SUBCKT IC_Project_all__SRAM_CELL bitline bitline_bar gnd Q Q_bar vdd wordline
+Mnmo3 Q wordline bitline gnd N L=0.6U W=3U AS=6.3P AD=4.875P PS=10.2U PD=8.9U
+Mnmo4 Q_bar wordline bitline_bar gnd N L=0.6U W=3U AS=6.3P AD=4.65P PS=10.2U PD=8.7U
+Mnmos1 gnd Q_bar Q gnd N L=0.6U W=3U AS=4.875P AD=19.575P PS=8.9U PD=28.35U
+Mnmos2 Q_bar Q gnd gnd N L=0.6U W=3U AS=19.575P AD=4.65P PS=28.35U PD=8.7U
+Mpmos1 vdd Q_bar Q vdd P L=0.6U W=1.5U AS=4.875P AD=8.438P PS=8.9U PD=14.25U
+Mpmos2 Q_bar Q vdd vdd P L=0.6U W=1.5U AS=8.438P AD=4.65P PS=14.25U PD=8.7U
+.ENDS IC_Project_all__SRAM_CELL
+
+*** SUBCIRCUIT IC_Project_all__Schmitt_trigger FROM CELL Schmitt_trigger{lay}
+.SUBCKT IC_Project_all__Schmitt_trigger gnd in out vdd
+Mnmos@0 net@140 in gnd gnd NMOS L=0.6U W=3U AS=23.625P AD=5.25P PS=33U PD=7.5U
+Mnmos@4 net@141 in net@140 gnd NMOS L=0.6U W=3U AS=5.25P AD=6.75P PS=7.5U PD=10.5U
+Mnmos@5 vdd out net@140 gnd NMOS L=0.6U W=3U AS=5.25P AD=33.75P PS=7.5U PD=49.5U
+Mpmos@1 net@98 in net@97 vdd PMOS L=0.6U W=6U AS=13.5P AD=10.5P PS=16.5U PD=11.5U
+Mpmos@2 out in net@98 vdd PMOS L=0.6U W=6U AS=10.5P AD=13.5P PS=11.5U PD=16.5U
+Mpmos@4 gnd out net@98 vdd PMOS L=0.6U W=6U AS=10.5P AD=23.625P PS=11.5U PD=33U
+.ENDS IC_Project_all__Schmitt_trigger
+
+*** SUBCIRCUIT IC_Project_all__puf_readout_1b FROM CELL puf_readout_1b{lay}
+.SUBCKT IC_Project_all__puf_readout_1b gnd out Q_IN vdd
+XSchmitt_@8 gnd Q_IN out vdd IC_Project_all__Schmitt_trigger
+.ENDS IC_Project_all__puf_readout_1b
+
+*** SUBCIRCUIT IC_Project_all__PUF_1b FROM CELL PUF_1b{lay}
+.SUBCKT IC_Project_all__PUF_1b bitline bitline_bar gnd PUF_BIT vdd wordline
+XSRAM_CEL@0 bitline bitline_bar gnd net@15 SRAM_CEL@0_Q_bar vdd wordline IC_Project_all__SRAM_CELL
+Xpuf_read@0 gnd PUF_BIT net@15 vdd IC_Project_all__puf_readout_1b
+.ENDS IC_Project_all__PUF_1b
+
+*** SUBCIRCUIT IC_Project_all__PUF_Array FROM CELL PUF_Array{lay}
+.SUBCKT IC_Project_all__PUF_Array bitline bitline_bar gnd pf00 pf01 pf02 pf03 pf10 pf11 pf12 pf13 pf20 pf21 pf22 pf23 pf30 pf31 pf32 pf33 wordline
+XPUF_1b@0 PUF_1b@0_bitline bitline_bar gnd pf00 gnd wordline IC_Project_all__PUF_1b
+XPUF_1b@1 bitline bitline_bar gnd pf10 gnd wordline IC_Project_all__PUF_1b
+XPUF_1b@2 bitline bitline_bar gnd pf20 gnd wordline IC_Project_all__PUF_1b
+XPUF_1b@3 bitline bitline_bar gnd pf30 gnd wordline IC_Project_all__PUF_1b
+XPUF_1b@4 bitline bitline_bar gnd pf01 gnd wordline IC_Project_all__PUF_1b
+XPUF_1b@5 bitline bitline_bar gnd pf11 gnd wordline IC_Project_all__PUF_1b
+XPUF_1b@6 bitline bitline_bar gnd pf21 gnd wordline IC_Project_all__PUF_1b
+XPUF_1b@7 bitline bitline_bar gnd pf31 gnd wordline IC_Project_all__PUF_1b
+XPUF_1b@8 bitline bitline_bar gnd pf02 gnd wordline IC_Project_all__PUF_1b
+XPUF_1b@9 bitline bitline_bar gnd pf12 gnd wordline IC_Project_all__PUF_1b
+XPUF_1b@10 bitline bitline_bar gnd pf22 gnd wordline IC_Project_all__PUF_1b
+XPUF_1b@11 bitline bitline_bar gnd pf32 gnd wordline IC_Project_all__PUF_1b
+XPUF_1b@12 bitline bitline_bar gnd pf03 gnd wordline IC_Project_all__PUF_1b
+XPUF_1b@13 bitline bitline_bar gnd pf13 gnd wordline IC_Project_all__PUF_1b
+XPUF_1b@14 bitline bitline_bar gnd pf23 gnd wordline IC_Project_all__PUF_1b
+XPUF_1b@15 bitline bitline_bar gnd pf33 gnd wordline IC_Project_all__PUF_1b
+.ENDS IC_Project_all__PUF_Array
+
+*** SUBCIRCUIT CMOS_XOR__Inv FROM CELL CMOS_XOR:Inv{lay}
+.SUBCKT CMOS_XOR__Inv gnd vdd VIN VOUT
+Mnmos@0 VOUT VIN gnd gnd NMOS L=0.6U W=3U AS=4.95P AD=7.875P PS=9.3U PD=12.45U
+Mpmos@0 VOUT VIN vdd vdd PMOS L=0.6U W=6U AS=10.8P AD=7.875P PS=15.6U PD=12.45U
+.ENDS CMOS_XOR__Inv
+*** WARNING: no power connection for P-transistor wells in cell 'CMOS_XOR{lay}'
+*** WARNING: no ground connection for N-transistor wells in cell 'CMOS_XOR{lay}'
+
+*** SUBCIRCUIT IC_Project_all__CMOS_XOR FROM CELL CMOS_XOR{lay}
+.SUBCKT IC_Project_all__CMOS_XOR A B gnd vdd Y
+XInv@0 gnd vdd A net@42 CMOS_XOR__Inv
+XInv@1 gnd vdd B net@57 CMOS_XOR__Inv
+Mnmos1 net@17 A Y gnd N L=0.6U W=1.5U AS=3.825P AD=2.925P PS=6.9U PD=6.9U
+Mnmos2 net@18 net@42 Y gnd N L=0.6U W=1.5U AS=3.825P AD=2.925P PS=6.9U PD=6.9U
+Mnmos3 net@17 B gnd gnd N L=0.6U W=1.5U AS=13.05P AD=2.925P PS=14.4U PD=6.9U
+Mnmos4 net@18 net@57 gnd gnd N L=0.6U W=1.5U AS=13.05P AD=2.925P PS=14.4U PD=6.9U
+Mpmos1 net@6 A vdd vdd P L=0.6U W=3U AS=17.1P AD=3.6P PS=20.4U PD=5.4U
+Mpmos2 vdd B net@6 vdd P L=0.6U W=3U AS=3.6P AD=17.1P PS=5.4U PD=20.4U
+Mpmos3 net@6 net@42 Y vdd P L=0.6U W=3U AS=3.825P AD=3.6P PS=6.9U PD=5.4U
+Mpmos4 Y net@57 net@6 vdd P L=0.6U W=3U AS=3.6P AD=3.825P PS=5.4U PD=6.9U
+.ENDS IC_Project_all__CMOS_XOR
+
+*** SUBCIRCUIT IC_Project_all__FF_Rising_layout FROM CELL FF_Rising_layout{lay}
+.SUBCKT IC_Project_all__FF_Rising_layout clk Din Dout gnd vdd
+Mnmos@0 net@1 net@25 net@0 gnd NMOS L=0.6U W=3U AS=8.438P AD=8.438P PS=12U PD=12U
+Mnmos@1 net@25 clk gnd gnd NMOS L=0.6U W=3U AS=27P AD=8.438P PS=37.833U PD=12U
+Mnmos@2 net@0 Din gnd gnd NMOS L=0.6U W=3U AS=27P AD=8.438P PS=37.833U PD=12U
+Mnmos@3 net@180 net@101 gnd gnd NMOS L=0.6U W=3U AS=27P AD=1.777P PS=37.833U PD=4.5U
+Mnmos@4 net@131 net@25 net@180 gnd NMOS L=0.6U W=3U AS=1.777P AD=8.438P PS=4.5U PD=12U
+Mnmos@5 net@101 net@1 gnd gnd NMOS L=0.6U W=3U AS=27P AD=8.438P PS=37.833U PD=12U
+Mnmos@6 net@58 net@131 gnd gnd NMOS L=0.6U W=3U AS=27P AD=8.438P PS=37.833U PD=12U
+Mnmos@7 net@3 clk net@11 gnd NMOS L=0.6U W=3U AS=8.438P AD=8.438P PS=12U PD=12U
+Mnmos@8 net@11 net@58 gnd gnd NMOS L=0.6U W=3U AS=27P AD=8.438P PS=37.833U PD=12U
+Mnmos@9 net@65 net@22 gnd gnd NMOS L=0.6U W=3U AS=27P AD=1.777P PS=37.833U PD=4.5U
+Mnmos@10 net@28 clk net@65 gnd NMOS L=0.6U W=3U AS=1.777P AD=8.438P PS=4.5U PD=12U
+Mnmos@11 net@22 net@3 gnd gnd NMOS L=0.6U W=3U AS=27P AD=8.438P PS=37.833U PD=12U
+Mnmos@12 Dout net@28 gnd gnd NMOS L=0.6U W=3U AS=27P AD=8.438P PS=37.833U PD=12U
+Mpmos@0 net@1 clk net@0 vdd PMOS L=0.6U W=4.5U AS=8.438P AD=8.438P PS=12U PD=12U
+Mpmos@1 net@25 clk vdd vdd PMOS L=0.6U W=4.5U AS=19.975P AD=8.438P PS=29.767U PD=12U
+Mpmos@2 net@0 Din vdd vdd PMOS L=0.6U W=4.5U AS=19.975P AD=8.438P PS=29.767U PD=12U
+Mpmos@3 vdd net@101 net@183 vdd PMOS L=0.6U W=4.5U AS=3.713P AD=19.975P PS=6.15U PD=29.767U
+Mpmos@4 net@183 clk net@131 vdd PMOS L=0.6U W=4.5U AS=8.438P AD=3.713P PS=12U PD=6.15U
+Mpmos@5 net@101 net@1 vdd vdd PMOS L=0.6U W=4.5U AS=19.975P AD=8.438P PS=29.767U PD=12U
+Mpmos@6 net@58 net@131 vdd vdd PMOS L=0.6U W=4.5U AS=19.975P AD=8.438P PS=29.767U PD=12U
+Mpmos@7 net@3 net@25 net@11 vdd PMOS L=0.6U W=4.5U AS=8.438P AD=8.438P PS=12U PD=12U
+Mpmos@8 net@11 net@58 vdd vdd PMOS L=0.6U W=4.5U AS=19.975P AD=8.438P PS=29.767U PD=12U
+Mpmos@9 vdd net@22 net@69 vdd PMOS L=0.6U W=4.5U AS=3.713P AD=19.975P PS=6.15U PD=29.767U
+Mpmos@10 net@69 net@25 net@28 vdd PMOS L=0.6U W=4.5U AS=8.438P AD=3.713P PS=12U PD=6.15U
+Mpmos@11 net@22 net@3 vdd vdd PMOS L=0.6U W=4.5U AS=19.975P AD=8.438P PS=29.767U PD=12U
+Mpmos@12 Dout net@28 vdd vdd PMOS L=0.6U W=4.5U AS=19.975P AD=8.438P PS=29.767U PD=12U
+.ENDS IC_Project_all__FF_Rising_layout
+
+*** SUBCIRCUIT IC_Project_all__UNSABLE_DE FROM CELL UNSABLE_DE{lay}
+.SUBCKT IC_Project_all__UNSABLE_DE CLK1 CLK2 gnd PUF_BIT_IN UNSTABLE vdd
+XCMOS_XOR@0 net@10 net@5 CMOS_XOR@0_gnd CMOS_XOR@0_vdd UNSTABLE IC_Project_all__CMOS_XOR
+XFF_Risin@0 CLK1 PUF_BIT_IN net@5 gnd vdd IC_Project_all__FF_Rising_layout
+XFF_Risin@1 CLK2 PUF_BIT_IN net@10 gnd vdd IC_Project_all__FF_Rising_layout
+.ENDS IC_Project_all__UNSABLE_DE
+
+*** TOP LEVEL CELL: array_plus_DE{lay}
+XPUF_Arra@0 bitline bitline_bar gnd net@10 net@34 net@76 net@102 PUF_Arra@0_pf10 PUF_Arra@0_pf11 PUF_Arra@0_pf12 PUF_Arra@0_pf13 PUF_Arra@0_pf20 PUF_Arra@0_pf21 PUF_Arra@0_pf22 PUF_Arra@0_pf23 net@346 net@317 net@313 net@310 wordline IC_Project_all__PUF_Array
+XUNSABLE_@0 CLK1 CLK2 gnd net@10 b00 gnd IC_Project_all__UNSABLE_DE
+XUNSABLE_@1 CLK1 CLK2 gnd net@34 b01 gnd IC_Project_all__UNSABLE_DE
+XUNSABLE_@2 CLK1 CLK2 gnd net@76 b02 gnd IC_Project_all__UNSABLE_DE
+XUNSABLE_@3 CLK1 CLK2 gnd net@102 b03 gnd IC_Project_all__UNSABLE_DE
+XUNSABLE_@4 CLK1 CLK2 gnd net@310 b33 gnd IC_Project_all__UNSABLE_DE
+XUNSABLE_@5 CLK1 CLK2 gnd net@313 b32 gnd IC_Project_all__UNSABLE_DE
+XUNSABLE_@6 CLK1 CLK2 gnd net@317 b31 gnd IC_Project_all__UNSABLE_DE
+XUNSABLE_@7 CLK1 CLK2 gnd net@323 b30 gnd IC_Project_all__UNSABLE_DE
+
+* Spice Code nodes in cell cell 'array_plus_DE{lay}'
+* ==================================================
+* array_plus_DE LAYOUT testbench
+* Check ONLY first row and last row
+* First row: b00 b01 b02 b03
+* Last row : b30 b31 b32 b33
+* ==================================================
+.include "C:\Users\asus\Desktop\Tools\C5_models.txt"
+* Fix Electric MOS model names
+.model N NMOS (LEVEL=1 VTO=0.7 KP=120u LAMBDA=0.02)
+.model P PMOS (LEVEL=1 VTO=-0.7 KP=40u LAMBDA=0.02)
+.model n NMOS (LEVEL=1 VTO=0.7 KP=120u LAMBDA=0.02)
+.model p PMOS (LEVEL=1 VTO=-0.7 KP=40u LAMBDA=0.02)
+* Include exported layout netlist
+* غيّر اسم الملف حسب اسم ملف layout عندك
+.include "C:\Users\asus\Desktop\array_plus_DE_layout.spi"
+* Power
+VGND GND 0 DC 0
+VDD_SRC VDD GND DC 5
+* PUF inputs
+VWL wordline GND DC 0
+* Bitlines weakly tied
+RBL  bitline     GND 1G
+RBLB bitline_bar GND 1G
+* Capture clocks
+VCLK1 CLK1 GND PULSE(0 5 40n 1n 1n 5n 200n)
+VCLK2 CLK2 GND PULSE(0 5 120n 1n 1n 5n 200n)
+* ==================================================
+* Top layout instance
+* لازم ترتيب الأطراف يطابق .SUBCKT في ملف layout
+* ==================================================
+XTOP bitline bitline_bar wordline VDD GND CLK1 CLK2
++ b00 b01 b02 b03
++ b10 b11 b12 b13
++ b20 b21 b22 b23
++ b30 b31 b32 b33
++ IC_Project_all__array_plus_DE
+* ==================================================
+* Output loads
+* خففنا الأحمال فقط للصف الأول والأخير
+* ==================================================
+Cb00 b00 GND 10f
+Cb01 b01 GND 10f
+Cb02 b02 GND 10f
+Cb03 b03 GND 10f
+Cb30 b30 GND 10f
+Cb31 b31 GND 10f
+Cb32 b32 GND 10f
+Cb33 b33 GND 10f
+* ==================================================
+* Simulation
+* ==================================================
+.tran 0 200n 0 0.1n
+* Save only first and last row
+.save V(VDD) V(GND)
+.save V(bitline) V(bitline_bar) V(wordline)
+.save V(CLK1) V(CLK2)
+.save V(b00) V(b01) V(b02) V(b03)
+.save V(b30) V(b31) V(b32) V(b33)
+* Measurements at 190ns
+* 0V = stable
+* 5V = dark / unstable
+.meas tran B00 FIND V(b00) AT=190n
+.meas tran B01 FIND V(b01) AT=190n
+.meas tran B02 FIND V(b02) AT=190n
+.meas tran B03 FIND V(b03) AT=190n
+.meas tran B30 FIND V(b30) AT=190n
+.meas tran B31 FIND V(b31) AT=190n
+.meas tran B32 FIND V(b32) AT=190n
+.meas tran B33 FIND V(b33) AT=190n
+.end
+.END
